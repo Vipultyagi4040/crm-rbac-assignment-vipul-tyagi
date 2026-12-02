@@ -26,7 +26,7 @@ export const config = {
   port: Number(process.env.PORT ?? 4000),
   databaseUrl: isTest
     ? required('TEST_DATABASE_URL', 'postgres://postgres:postgres@localhost:5433/crm_rbac_test')
-    : required('DATABASE_URL', 'postgres://postgres:postgres@localhost:5433/crm_rbac'),
+    : (process.env.DATABASE_URL_POOLED || process.env.POSTGRES_URL || required('DATABASE_URL', 'postgres://postgres:postgres@localhost:5433/crm_rbac')),
   jwtSecret,
   sessionTtlHours: Number(process.env.SESSION_TTL_HOURS ?? 8),
   cookieName: 'crm_session',
