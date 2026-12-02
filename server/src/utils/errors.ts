@@ -27,7 +27,6 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
     });
     return;
   }
-  // Postgres constraint errors that can be triggered by user input
   if (err?.code === '23505') {
     res.status(409).json({ error: 'That name or email is already taken', code: 'CONFLICT' });
     return;

@@ -7,7 +7,6 @@ export async function query<T extends QueryResultRow = QueryResultRow>(text: str
   return pool.query<T>(text, params);
 }
 
-/** Runs `fn` inside a transaction and rolls back if it throws. */
 export async function withTransaction<T>(fn: (client: PoolClient) => Promise<T>): Promise<T> {
   const client = await pool.connect();
   try {

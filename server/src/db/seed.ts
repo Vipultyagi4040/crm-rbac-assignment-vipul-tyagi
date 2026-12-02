@@ -34,8 +34,7 @@ interface OrgSeed {
 
 const CONTACT: PermissionKey[] = ['fields.phone.view', 'fields.email.view'];
 
-// The first three templates mirror the example matrix from the assignment brief.
-// None of them is special in code - an owner can edit, rename or delete any of them.
+// Seeded templates are ordinary DB rows (not hardcoded); owners can edit or delete them.
 export const ORGS: OrgSeed[] = [
   {
     name: 'Acme Realty',
@@ -121,8 +120,6 @@ export const ORGS: OrgSeed[] = [
   },
 ];
 
-// ---- deterministic fake data -------------------------------------------------
-
 function mulberry32(seed: number) {
   return () => {
     seed |= 0;
@@ -167,8 +164,6 @@ function makeLeadFactory(seed: number) {
     };
   };
 }
-
-// ---- seeding -----------------------------------------------------------------
 
 export interface SeedResult {
   orgs: Record<string, { id: string; users: Record<string, string>; templates: Record<string, string>; teams: Record<string, string> }>;

@@ -1,10 +1,6 @@
 import type { PermissionDef, Template, TemplateInput } from './types';
 
-/**
- * Turns a permission on/off while keeping prerequisites consistent:
- * enabling "Delete leads" also enables "View leads"; disabling "View leads"
- * disables everything that depends on it. The server validates the same rule.
- */
+// Keep permission prerequisites consistent when toggling (server validates the same rule).
 export function togglePermission(current: string[], key: string, on: boolean, catalog: PermissionDef[]): string[] {
   const set = new Set(current);
   const byKey = new Map(catalog.map((p) => [p.key, p]));

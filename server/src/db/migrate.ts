@@ -5,10 +5,6 @@ import { PERMISSIONS } from '../permissions/catalog';
 
 const MIGRATIONS_DIR = path.join(__dirname, 'migrations');
 
-/**
- * Tiny forward-only migration runner: applies every *.sql file in /migrations
- * that hasn't been recorded in schema_migrations yet, each in its own transaction.
- */
 export async function runMigrations(pool: Pool, log = console.log): Promise<void> {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS schema_migrations (
@@ -42,7 +38,6 @@ export async function runMigrations(pool: Pool, log = console.log): Promise<void
   await syncPermissionCatalog(pool);
 }
 
-/** Upserts the code-defined permission catalogue into the permissions table. */
 export async function syncPermissionCatalog(pool: Pool): Promise<void> {
   for (const [index, p] of PERMISSIONS.entries()) {
     await pool.query(
@@ -56,7 +51,6 @@ export async function syncPermissionCatalog(pool: Pool): Promise<void> {
   }
 }
 
-/** Drops everything in the public schema. Used by `npm run db:reset` and the tests. */
 export async function dropAll(pool: Pool): Promise<void> {
   await pool.query('DROP SCHEMA public CASCADE; CREATE SCHEMA public;');
 }

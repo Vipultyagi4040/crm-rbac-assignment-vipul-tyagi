@@ -20,8 +20,7 @@ interface SessionToken {
 }
 
 export function signSession(userId: string): string {
-  // The token only identifies the user. Org, permissions and visibility are
-  // looked up fresh from the DB on each request (see loadAccessContext).
+  // Token holds only userId; permissions are loaded from DB per request for immediate updates.
   return jwt.sign({ sub: userId } satisfies SessionToken, config.jwtSecret, {
     expiresIn: `${config.sessionTtlHours}h`,
   });
@@ -45,7 +44,6 @@ export async function requireAuth(req: Request, _res: Response, next: NextFuncti
   next();
 }
 
-/** Logs the denied attempt (useful for spotting someone poking at the API) and throws 403. */
 export async function deny(req: Request, reason: string, required: string): Promise<never> {
   await audit(req.ctx, 'access.denied', 'request', null, {
     method: req.method,

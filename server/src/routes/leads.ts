@@ -41,7 +41,6 @@ const listSchema = filterSchema.extend({
 
 type Filters = z.infer<typeof filterSchema>;
 
-/** Visibility scope + user filters. Search never matches on a field the user can't see. */
 function buildWhere(ctx: AccessContext, filters: Filters, params: unknown[]): string {
   const where = [leadScope(ctx, params)];
 
@@ -84,13 +83,12 @@ const leadFields = {
   notes: z.string().max(2000).optional(),
 };
 
-// .strict() rejects unknown keys, so fields like org_id / assigned_to / created_by
-// can't be smuggled into an update ("mass assignment").
+// .strict() blocks mass assignment of protected columns like org_id or assigned_to.
 const createSchema = z.object({ ...leadFields, assignedTo: z.string().uuid().nullable().optional() }).strict();
 const updateSchema = z.object(leadFields).partial().strict();
 const assignSchema = z.object({ assignedTo: z.string().uuid().nullable() }).strict();
 
-/** You can't write to a field you aren't allowed to read. */
+// Prevent writing to fields the user cannot view.
 async function assertFieldsWritable(req: Request, body: Record<string, unknown>) {
   for (const field of hiddenFields(req.ctx)) {
     if (body[field] !== undefined) {
@@ -110,13 +108,10 @@ async function assertAssignableUser(ctx: AccessContext, userId: string) {
 async function findVisibleLead(ctx: AccessContext, id: string): Promise<LeadRow> {
   const params: unknown[] = [id];
   const { rows } = await query<LeadRow>(`${SELECT_LEAD} WHERE l.id = $1 AND ${leadScope(ctx, params)}`, params);
-  // Leads outside your scope (or org) are reported as "not found", not "forbidden",
-  // so their existence isn't confirmed.
+  // Return 404 (not 403) for out-of-scope leads so record existence isn't leaked.
   if (!rows[0]) throw notFound('Lead');
   return rows[0];
 }
-
-// ---------------------------------------------------------------------------
 
 leadsRouter.get('/', requirePermission('leads.view'), async (req, res) => {
   const filters = listSchema.parse(req.query);

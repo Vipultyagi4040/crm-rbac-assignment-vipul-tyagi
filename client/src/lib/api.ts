@@ -7,7 +7,6 @@ export class ApiError extends Error {
 type Listener = (status: number) => void;
 const listeners = new Set<Listener>();
 
-/** Lets the auth layer react globally to 401 (logged out) and 403 (permissions changed). */
 export function onApiError(listener: Listener) {
   listeners.add(listener);
   return () => listeners.delete(listener);
@@ -45,7 +44,6 @@ export const api = {
   patch: <T>(url: string, body: unknown) => request<T>('PATCH', url, body),
   del: (url: string) => request<void>('DELETE', url),
 
-  /** Downloads a file from the API, surfacing JSON errors (e.g. 403) instead of navigating away. */
   async download(url: string): Promise<void> {
     const res = await fetch(url, { credentials: 'same-origin' });
     if (!res.ok) {

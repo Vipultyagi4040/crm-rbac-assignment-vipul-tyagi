@@ -8,7 +8,6 @@ import { DEMO_PASSWORD, SeedResult, seedDatabase } from '../src/db/seed';
 export const app = createApp();
 export let seed: SeedResult;
 
-/** Fresh schema per test file, fresh demo data before every test. */
 export function useTestDatabase() {
   beforeAll(async () => {
     await dropAll(pool);

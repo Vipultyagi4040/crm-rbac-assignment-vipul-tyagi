@@ -45,7 +45,7 @@ describe('authentication', () => {
 
 describe('tenant isolation', () => {
   it('never lists leads from another organisation', async () => {
-    const isha = await loginAs('globex', 'isha@globex.test'); // Globex "all" visibility
+    const isha = await loginAs('globex', 'isha@globex.test');
     const { body } = await isha.get('/api/leads?pageSize=100').expect(200);
     expect(body.total).toBe(await countLeads(seed.orgs.globex.id));
 

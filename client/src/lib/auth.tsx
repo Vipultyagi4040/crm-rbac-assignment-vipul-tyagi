@@ -47,13 +47,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     refresh();
   }, [refresh]);
 
-  // The permission catalogue is static per deployment - load it once after login.
   useEffect(() => {
     if (me && !catalog) api.get<Catalog>('/api/meta/catalog').then(setCatalog).catch(() => {});
   }, [me, catalog]);
 
-  // Permissions live on the server and can change at any time (the owner edits a template).
-  // Re-sync when the tab regains focus and whenever the API says "forbidden".
+  // Re-sync server permissions on tab focus or 403 so template edits apply immediately.
   useEffect(() => {
     const onFocus = () => me && refresh();
     window.addEventListener('focus', onFocus);
@@ -101,7 +99,6 @@ export function useAuth(): AuthState {
   return ctx;
 }
 
-/** Signed-in variant: components under the protected layout can rely on `me` being set. */
 export function useMe(): AuthState & { me: Me; catalog: Catalog } {
   const auth = useAuth();
   if (!auth.me || !auth.catalog) throw new Error('useMe used outside of a signed-in route');

@@ -1,11 +1,7 @@
 import { PERMISSION_KEYS, LeadVisibility, PermissionKey } from './catalog';
 import { query } from '../db/pool';
 
-/**
- * Everything the API needs to know to authorise a request. It is rebuilt from the
- * database on every request (never cached in the JWT), which is why a template edit
- * takes effect on the user's very next request without them logging in again.
- */
+// Loaded from DB on every request (never cached in JWT) so template changes apply immediately.
 export interface AccessContext {
   userId: string;
   orgId: string;
@@ -58,8 +54,7 @@ export async function loadAccessContext(userId: string): Promise<AccessContext |
   const row = rows[0];
   if (!row || !row.is_active) return null;
 
-  // Owners are the organisation's super admin: every permission, every record.
-  // Everyone else gets exactly what their template says - and nothing if they have no template.
+  // Owners get full access; members get only their assigned template (deny by default if none).
   const permissions = row.is_owner
     ? new Set<PermissionKey>(PERMISSION_KEYS)
     : new Set(row.permissions.filter((p): p is PermissionKey => (PERMISSION_KEYS as string[]).includes(p)));
@@ -85,12 +80,7 @@ export function can(ctx: AccessContext, permission: PermissionKey): boolean {
   return ctx.permissions.has(permission);
 }
 
-/**
- * Builds the WHERE fragment that limits leads to what this user may see.
- * Every lead query (list, read, update, delete, assign, export) goes through this,
- * so record-level access can't be forgotten on one endpoint.
- * Values are pushed into `params`, never interpolated.
- */
+// Centralized record-level visibility filter used by all lead queries (values are parameterized).
 export function leadScope(ctx: AccessContext, params: unknown[], alias = 'l'): string {
   params.push(ctx.orgId);
   const orgParam = `$${params.length}`;

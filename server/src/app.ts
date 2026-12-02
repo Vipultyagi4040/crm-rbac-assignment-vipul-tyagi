@@ -27,8 +27,7 @@ export function createApp() {
 
   app.use('/api/auth', authRouter);
 
-  // Everything below requires a valid session. The tenant (org) always comes from the
-  // session, never from the URL or request body.
+  // Tenant (org) always comes from the verified session, never from request params/body.
   app.use('/api', requireAuth);
   app.use('/api/meta', metaRouter);
   app.use('/api/leads', leadsRouter);
@@ -40,7 +39,6 @@ export function createApp() {
     res.status(404).json({ error: 'Not found' });
   });
 
-  // In production (`npm run build && npm start`) the API also serves the built React app.
   const clientDist = path.resolve(__dirname, '..', '..', 'client', 'dist');
   if (fs.existsSync(clientDist)) {
     app.use(express.static(clientDist));

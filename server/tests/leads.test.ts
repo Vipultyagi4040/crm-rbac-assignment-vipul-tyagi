@@ -24,7 +24,7 @@ describe('record-level visibility', () => {
   });
 
   it('"team" users see their team\'s leads plus the unassigned pool', async () => {
-    const vikram = await loginAs('acme', 'vikram@acme.test'); // Team Lead, North Zone
+    const vikram = await loginAs('acme', 'vikram@acme.test');
     const { body } = await vikram.get('/api/leads?pageSize=100').expect(200);
     const { users } = seed.orgs.acme;
     const expected = [
@@ -61,7 +61,6 @@ describe('action permissions are enforced by the API', () => {
     await rohan.delete(`/api/leads/${ownLead}`).expect(403);
     await rohan.get('/api/leads/export').expect(403);
     await rohan.post(`/api/leads/${ownLead}/assign`).send({ assignedTo: seed.orgs.acme.users.junior }).expect(403);
-    // but can edit their own lead
     await rohan.patch(`/api/leads/${ownLead}`).send({ status: 'contacted' }).expect(200);
   });
 
@@ -80,7 +79,6 @@ describe('action permissions are enforced by the API', () => {
     const { body } = await priya.post('/api/leads').send({ name: 'Walk-in customer', phone: '+91 98111 22233' }).expect(201);
     expect(body.assignedTo.id).toBe(seed.orgs.acme.users.senior);
 
-    // trying to hand it to someone else needs the Assign permission
     await priya.post('/api/leads').send({ name: 'Other', assignedTo: seed.orgs.acme.users.junior }).expect(403);
   });
 
@@ -98,7 +96,6 @@ describe('action permissions are enforced by the API', () => {
       .send({ assignedTo: seed.orgs.acme.users.junior }).expect(200);
     expect(body.assignedTo.id).toBe(seed.orgs.acme.users.junior);
 
-    // Rohan can now see it
     const rohan = await loginAs('acme', 'rohan@acme.test');
     await rohan.get(`/api/leads/${lead}`).expect(200);
 
@@ -116,7 +113,7 @@ describe('action permissions are enforced by the API', () => {
 
 describe('field-level security', () => {
   it('masks phone and email for users without field access', async () => {
-    const ananya = await loginAs('acme', 'ananya@acme.test'); // Auditor
+    const ananya = await loginAs('acme', 'ananya@acme.test');
     const { body } = await ananya.get('/api/leads?pageSize=100').expect(200);
     const withPhone = body.items.find((l: Lead) => l.phone);
     expect(withPhone.phone).toMatch(/^\+•• ••••• ••\d{3}$/);

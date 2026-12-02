@@ -19,14 +19,13 @@ export interface LeadRow {
   updated_at: Date;
 }
 
-/** "+91 98765 43210" -> "+•• ••••• ••210" (keeps formatting + last 3 digits so callers can still tell leads apart) */
+// Keep formatting and last 3 digits so callers can distinguish leads.
 export function maskPhone(phone: string): string {
   const totalDigits = phone.replace(/\D/g, '').length;
   let seen = 0;
   return phone.replace(/\d/g, (d) => (++seen > totalDigits - 3 ? d : '•'));
 }
 
-/** "rahul.patel@example.com" -> "r•••@example.com" */
 export function maskEmail(email: string): string {
   const [local, domain] = email.split('@');
   return `${local.slice(0, 1)}•••@${domain ?? ''}`;
@@ -39,10 +38,7 @@ export function hiddenFields(ctx: AccessContext): Array<'phone' | 'email'> {
   return hidden;
 }
 
-/**
- * Field-level security is applied here, on the server, before a lead ever leaves the API.
- * The raw value of a hidden field is never serialised.
- */
+// Enforce field-level masking server-side before serialising lead responses.
 export function toLeadDto(row: LeadRow, ctx: AccessContext) {
   const hidden = hiddenFields(ctx);
   return {

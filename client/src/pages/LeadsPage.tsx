@@ -39,8 +39,7 @@ export function LeadsPage() {
   const [busy, setBusy] = useState(false);
 
   const canView = can('leads.view');
-  // `show` = render the control. With "show restricted actions" on, controls the user
-  // lacks are still shown (marked) so the server's 403 can be demonstrated.
+  // Keep restricted controls visible (marked) in demo mode so users can test server 403s.
   const show = (permission: string) => can(permission) || showRestricted;
   const restricted = (permission: string) => !can(permission);
 

@@ -86,7 +86,6 @@ export function Layout() {
   );
 }
 
-/** Guards owner-only pages in the UI. The API enforces the same rule independently. */
 export function OwnerOnly({ children }: { children: JSX.Element }) {
   const { me, showRestricted } = useAuth();
   // With "show restricted actions" on, non-owners can open the page and watch the API refuse.

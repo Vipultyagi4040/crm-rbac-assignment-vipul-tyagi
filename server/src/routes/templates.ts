@@ -13,8 +13,7 @@ import { parseId } from '../utils/validation';
 
 export const templatesRouter = Router();
 
-// Only the owner manages templates. If a regular user could edit templates they could
-// simply edit their own one - that's the "grant yourself permissions" hole we want closed.
+// Owner-only so members cannot edit their own template to grant themselves permissions.
 templatesRouter.use(requireOwner);
 
 const templateSchema = z
@@ -95,8 +94,6 @@ async function assertNameFree(client: PoolClient, ctx: AccessContext, name: stri
   if (rowCount) throw new HttpError(409, `A template called "${name}" already exists`, 'CONFLICT');
 }
 
-// ---------------------------------------------------------------------------
-
 templatesRouter.get('/', async (req, res) => {
   const { rows } = await query<TemplateRow>(
     `${SELECT_TEMPLATES} WHERE t.org_id = $1 ORDER BY t.created_at, t.name`,
@@ -140,7 +137,6 @@ templatesRouter.put('/:id', async (req, res) => {
     );
     await writePermissions(client, id, input.permissions);
 
-    // Record a readable diff, e.g. "+ Delete leads, visibility: assigned -> all"
     const added = input.permissions.filter((p) => !before.permissions.includes(p)).map(permissionLabel);
     const removed = before.permissions.filter((p) => !input.permissions.includes(p as never)).map(permissionLabel);
     const changes: Record<string, unknown> = { template: input.name };

@@ -9,7 +9,6 @@ import { parseId } from '../utils/validation';
 
 export const usersRouter = Router();
 
-/** Minimal list (id + name) used to fill "Assign to" dropdowns and filters. */
 usersRouter.get('/assignable', requirePermission('leads.view'), async (req, res) => {
   const { rows } = await query(
     `SELECT u.id, u.name, t.name AS team
@@ -50,8 +49,7 @@ const createSchema = z
 usersRouter.post('/', requireOwner, async (req, res) => {
   const body = createSchema.parse(req.body);
   const passwordHash = await bcrypt.hash(body.password, 10);
-  // template_id/team_id have composite FKs with org_id, so ids from another
-  // organisation fail at the database level (mapped to a 400).
+  // Composite FKs with org_id reject cross-tenant template/team IDs at the DB level.
   const { rows: [user] } = await query<{ id: string }>(
     `INSERT INTO users (org_id, name, email, password_hash, template_id, team_id)
      VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`,

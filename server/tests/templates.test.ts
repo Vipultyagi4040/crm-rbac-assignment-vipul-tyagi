@@ -44,7 +44,6 @@ describe('permission templates', () => {
   it('template names are unique per organisation (case-insensitive)', async () => {
     const owner = await loginAs('acme', 'kavya@acme.test');
     await owner.post('/api/templates').send({ name: 'manager', permissions: [], leadVisibility: 'all' }).expect(409);
-    // ...but another organisation may use the same name
     const meera = await loginAs('globex', 'meera@globex.test');
     await meera.post('/api/templates').send({ name: 'Manager', permissions: [], leadVisibility: 'all' }).expect(201);
   });
@@ -68,12 +67,10 @@ describe('permission templates', () => {
       leadVisibility: 'all',
     })).expect(200);
 
-    // same session, no re-login
     const after = await rohan.get('/api/leads?pageSize=1').expect(200);
     expect(after.body.total).toBeGreaterThan(before.body.total);
     await rohan.delete(`/api/leads/${ownLead}`).expect(204);
 
-    // and the change affects every member on the template (Sneha too)
     const sneha = await loginAs('acme', 'sneha@acme.test');
     const me = await sneha.get('/api/auth/me').expect(200);
     expect(me.body.permissions).toContain('leads.delete');
@@ -92,7 +89,7 @@ describe('permission templates', () => {
 
 describe('privilege escalation', () => {
   it('non-owners cannot touch templates, even with full lead permissions', async () => {
-    const arjun = await loginAs('acme', 'arjun@acme.test'); // Manager
+    const arjun = await loginAs('acme', 'arjun@acme.test');
     const managerTemplate = seed.orgs.acme.templates.Manager;
 
     await arjun.get('/api/templates').expect(403);

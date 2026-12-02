@@ -10,7 +10,6 @@ export function parseId(value: unknown, what = 'Resource'): string {
   return result.data;
 }
 
-/** Treat "" from HTML forms as null for optional text fields. */
 export const emptyToNull = <T extends z.ZodTypeAny>(schema: T) =>
   z.preprocess((v) => (typeof v === 'string' && v.trim() === '' ? null : v), schema);
 

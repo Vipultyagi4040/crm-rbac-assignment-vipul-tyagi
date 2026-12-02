@@ -7,7 +7,7 @@ import { LEAD_STATUSES } from './leads';
 
 export const metaRouter = Router();
 
-/** The building blocks the template editor renders - the UI has no hardcoded permission list. */
+// UI renders permissions dynamically from this catalogue instead of hardcoding them.
 metaRouter.get('/catalog', (_req, res) => {
   res.json({
     permissions: PERMISSIONS.map(({ key, label, description, category, requires }) => ({

@@ -39,7 +39,6 @@ a { color: var(--accent); }
 .row { display: flex; align-items: center; gap: 8px; }
 .spacer { flex: 1; }
 
-/* ---------- buttons & inputs ---------- */
 .btn {
   display: inline-flex; align-items: center; gap: 6px;
   height: 34px; padding: 0 12px;
@@ -80,7 +79,6 @@ a { color: var(--accent); }
 .checkbox { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
 .checkbox input { margin-top: 3px; accent-color: var(--accent); width: 15px; height: 15px; }
 
-/* ---------- app shell ---------- */
 .shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
 .sidebar {
   background: var(--sidebar); color: #d0d5dd;
@@ -130,7 +128,6 @@ a { color: var(--accent); }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
 .card-pad { padding: 16px; }
 
-/* ---------- badges / pills ---------- */
 .badge {
   display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px;
   border-radius: 999px; font-size: 12px; font-weight: 500; background: #eef0f3; color: var(--text-2);
@@ -154,7 +151,6 @@ a { color: var(--accent); }
 .notice.warn { background: var(--warn-soft); color: #7a3e06; }
 .notice svg { flex: none; margin-top: 1px; }
 
-/* ---------- tables ---------- */
 .table-wrap { overflow-x: auto; }
 table.table { width: 100%; border-collapse: collapse; }
 .table th {
@@ -178,7 +174,6 @@ table.table { width: 100%; border-collapse: collapse; }
 .empty { padding: 48px 16px; text-align: center; color: var(--muted); }
 .empty svg { color: #b4bcc8; margin-bottom: 8px; }
 
-/* ---------- permission matrix ---------- */
 .matrix th, .matrix td { text-align: center; }
 .matrix th:first-child, .matrix td:first-child { text-align: left; position: sticky; left: 0; z-index: 1; }
 .matrix td:first-child { background: var(--surface); }
@@ -199,7 +194,6 @@ table.table { width: 100%; border-collapse: collapse; }
 .cell-toggle:hover { border-color: var(--border-strong); }
 .cell-toggle:disabled { cursor: wait; opacity: 0.6; }
 
-/* ---------- modal ---------- */
 .overlay {
   position: fixed; inset: 0; background: rgba(16, 24, 40, 0.45); z-index: 40;
   display: grid; place-items: center; padding: 24px; animation: fade 0.12s ease-out;
@@ -230,13 +224,11 @@ table.table { width: 100%; border-collapse: collapse; }
 .choice-card span { font-size: 12px; color: var(--muted); }
 .choice-card.selected { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(14, 124, 102, 0.12); background: #f6fbfa; }
 
-/* ---------- access panel ---------- */
 .access-list { list-style: none; padding: 0; margin: 0; }
 .access-list li { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 13px; }
 .access-list .yes { color: var(--accent); }
 .access-list .no { color: #c0c6d0; }
 
-/* ---------- activity ---------- */
 .feed { list-style: none; margin: 0; padding: 0; }
 .feed li { display: flex; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #eef0f3; }
 .feed li:last-child { border-bottom: none; }
@@ -249,7 +241,6 @@ table.table { width: 100%; border-collapse: collapse; }
 .tab { border: none; background: transparent; padding: 6px 10px; border-radius: 7px; cursor: pointer; color: var(--text-2); font-weight: 500; }
 .tab.active { background: #eef0f3; color: var(--text); }
 
-/* ---------- toast ---------- */
 .toasts { position: fixed; right: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 8px; z-index: 60; }
 .toast {
   min-width: 260px; max-width: 400px; padding: 11px 14px; border-radius: 10px; background: #1d2939; color: #fff;
@@ -258,7 +249,6 @@ table.table { width: 100%; border-collapse: collapse; }
 .toast.error { background: #7a1f0b; }
 .toast.success svg { color: #5ad1b3; }
 
-/* ---------- login ---------- */
 .login { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; }
 .login-aside { background: var(--sidebar); color: #c5cbd6; padding: 40px 48px; display: flex; flex-direction: column; gap: 24px; }
 .login-aside h1 { color: #fff; font-size: 26px; line-height: 1.25; }

@@ -1,11 +1,4 @@
-/**
- * The single source of truth for every permission the app understands.
- *
- * Organisations never edit this list - they combine these building blocks into
- * their own templates. Adding a new capability = add an entry here + enforce it
- * in a route. `npm run db:migrate` syncs this list into the `permissions` table so
- * template_permissions has a real foreign key to point at.
- */
+// Canonical permission keys synced to the `permissions` table on migrate for FK integrity.
 export const PERMISSIONS = [
   {
     key: 'leads.view',
@@ -94,7 +87,6 @@ export function permissionLabel(key: string): string {
   return PERMISSIONS.find((p) => p.key === key)?.label ?? key;
 }
 
-/** Returns a human readable problem for every permission whose prerequisite is missing. */
 export function findMissingPrerequisites(keys: readonly string[]): string[] {
   const set = new Set(keys);
   const problems: string[] = [];

@@ -31,7 +31,6 @@ export function TemplatesPage() {
     load();
   }, [load]);
 
-  /** Inline edit from the matrix: sends the full template with one thing changed. */
   async function quickUpdate(t: Template, change: Partial<ReturnType<typeof toInput>>, summary: string) {
     setSavingId(t.id);
     try {

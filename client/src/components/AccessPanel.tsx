@@ -3,7 +3,6 @@ import { useMe } from '../lib/auth';
 import { describeScope } from '../lib/format';
 import { Modal } from './Modal';
 
-/** "What can I do?" - the effective permissions the server computed for this user. */
 export function AccessPanel({ onClose }: { onClose: () => void }) {
   const { me, catalog } = useMe();
   const categories = [...new Set(catalog.permissions.map((p) => p.category))];

@@ -1,8 +1,4 @@
-/**
- * Spreadsheet apps execute cells that start with = + - @ as formulas ("CSV injection").
- * Lead data is user-entered, so such cells are prefixed with a quote - except values that
- * are plainly numbers/phone numbers like "+91 98765 43210".
- */
+// Prefix formula-triggering chars (=, +, -, @) to prevent CSV injection, excluding plain numbers/phones.
 function neutraliseFormula(value: string): string {
   if (!/^[=+\-@\t\r]/.test(value)) return value;
   if (/^[+-]?[\d\s().•-]+$/.test(value)) return value;
